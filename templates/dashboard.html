@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Predictive Maintenance Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">INDUSTRIAL ANALYTICS</p>
+      <h1>Predictive Maintenance</h1>
+      <p class="subtitle">Equipment health monitoring &amp; early-warning center</p>
+    </div>
+    <div class="live"><span class="pulse"></span> LIVE SIMULATION</div>
+  </header>
+
+  <main class="container">
+    <section class="metrics">
+      <article class="metric"><span>Total readings</span><strong id="totalReadings">0</strong><small>Sensor observations</small></article>
+      <article class="metric"><span>Open alerts</span><strong id="openAlerts">0</strong><small>Need review</small></article>
+      <article class="metric"><span>Warning readings</span><strong id="warningReadings">0</strong><small>Monitor closely</small></article>
+      <article class="metric"><span>Critical readings</span><strong id="criticalReadings">0</strong><small>Maintenance required</small></article>
+    </section>
+
+    <section class="panel current-panel">
+      <div class="panel-heading"><div><p class="eyebrow">CURRENT EQUIPMENT</p><h2>Machine A-01</h2></div><span id="statusPill" class="status healthy">Waiting for data</span></div>
+      <div class="sensor-grid">
+        <div class="sensor"><span>Temperature</span><strong><b id="temperature">--</b> <small>°C</small></strong></div>
+        <div class="sensor"><span>Vibration</span><strong><b id="vibration">--</b> <small>mm/s</small></strong></div>
+        <div class="sensor"><span>Pressure</span><strong><b id="pressure">--</b> <small>kPa</small></strong></div>
+        <div class="sensor"><span>Failure risk</span><strong><b id="risk">--</b> <small>%</small></strong></div>
+      </div>
+      <div class="health-row"><span>Equipment health score</span><strong id="health">--%</strong></div>
+      <div class="progress"><div id="healthBar"></div></div>
+      <p class="hint">Sensor readings are simulated for this academic demonstration.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading"><div><p class="eyebrow">TREND ANALYSIS</p><h2>Recent sensor readings</h2></div><span class="muted">Last 20 observations</span></div>
+      <div class="chart-wrap"><canvas id="sensorChart"></canvas></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading"><div><p class="eyebrow">EVENT CENTER</p><h2>Real-time maintenance alerts</h2></div><span class="muted">Newest first</span></div>
+      <div id="alerts" class="alerts"><p class="empty">No alerts yet. Waiting for sensor data…</p></div>
+    </section>
+    <footer>Predictive Maintenance Dashboard · Academic prototype · Not for safety-critical operational decisions</footer>
+  </main>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
